@@ -3,7 +3,7 @@
 import css from "./NoteForm.module.css";
 import { useId } from "react";
 import { useRouter } from "next/navigation";
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import type { NewNoteData } from "../../types/note";
 import { createNote } from "@/lib/api";
 
@@ -24,12 +24,12 @@ export default function NoteForm() {
       [event.target.name]: event.target.value,
     });
   };
-  // const queryClient = useQueryClient();
+  const queryClient = useQueryClient();
   const { mutate } = useMutation({
     mutationFn: createNote,
     onSuccess() {
       clearDraft();
-      // queryClient.invalidateQueries({ queryKey: ["notes"] });
+      queryClient.invalidateQueries({ queryKey: ["notes"] });
       router.push("/notes/filter/All");
     },
   });
