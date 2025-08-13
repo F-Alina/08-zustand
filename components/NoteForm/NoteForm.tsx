@@ -7,7 +7,7 @@ import { useMutation } from "@tanstack/react-query";
 import type { NewNoteData } from "../../types/note";
 import { createNote } from "@/lib/api";
 
-import { useNoteDraftStore } from "@/lib/stores/noteStore";
+import { useNoteDraftStore } from "@/lib/store/noteStore";
 
 export default function NoteForm() {
   const fieldId = useId();
